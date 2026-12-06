@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tycoon | System Status</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f5f3ed;
+    color: #142d43;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    width: 92%;
+    max-width: 620px;
+    padding: 48px;
+    background: white;
+    border-top: 5px solid #aa9468;
+    box-shadow: 0 15px 50px #142d4315;
+}
+
+.brand {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #aa9468;
+    font-weight: bold;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    margin: 24px 0 12px;
+}
+
+p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    background: #142d43;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#result {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f1f5f9;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+    <div class="brand">AI TYCOON</div>
+
+    <h1>System Status</h1>
+
+    <p>
+        Executive platform infrastructure.
+        Verify connectivity to the central database.
+    </p>
+
+    <button id="testButton" onclick="testConnection()">
+        Test Database Connection
+    </button>
+
+    <div id="result" role="status">
+        Ready to establish connection.
+    </div>
+
+    <footer>
+        AI TYCOON — Executive Business Simulation
+    </footer>
+</main>
+
+<script>
+
+const SUPABASE_URL =
+    "https://pgaedlzjjwlkgnzhurrm.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_jNsUoUMMHsrdjahWn722Mw_ieNHqQtp";
+
+async function testConnection() {
+
+    const result = document.getElementById("result");
+    const button = document.getElementById("testButton");
+
+    button.disabled = true;
+
+    result.textContent = "Establishing connection...";
+    result.style.background = "#f1f5f9";
+    result.style.color = "#64748b";
+
+    const start = performance.now();
+
+    try {
+
+        const response = await fetch(
+            SUPABASE_URL +
+            "/rest/v1/connection_test?select=id,message&id=eq.1",
+            {
+                headers: {
+                    "apikey": SUPABASE_KEY
+                },
+                cache: "no-store",
+                signal: AbortSignal.timeout(15000)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "HTTP " + response.status + ": " +
+                await response.text()
+            );
+        }
+
+        const data = await response.json();
+
+        if (
+            data.length !== 1 ||
+            data[0].message !==
+            "AI Tycoon backend is operational"
+        ) {
+            throw new Error("Unexpected database response.");
+        }
+
+        const elapsed = Math.round(
+            performance.now() - start
+        );
+
+        result.style.background = "#ecfdf5";
+        result.style.color = "#166534";
+
+        result.textContent =
+            "CONNECTION SUCCESSFUL\n\n" +
+            "Database: Operational\n" +
+            "API access: Verified\n" +
+            "Database read: Successful\n" +
+            "Response time: " + elapsed + " ms";
+
+    } catch (error) {
+
+        result.style.background = "#fef2f2";
+        result.style.color = "#991b1b";
+
+        result.textContent =
+            "CONNECTION FAILED\n\n" +
+            error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+</script>
+
+</body>
+</html>
