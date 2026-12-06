@@ -1,168 +1,51 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Tycoon | BASM</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
-            background: radial-gradient(
-                ellipse at top,
-                #1c3556,
-                #0b1220 65%
-            );
-            color: #f8fafc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 720px;
-            padding: 50px 40px;
-            background: #111c2e;
-            border: 1px solid #334155;
-            border-radius: 18px;
-            box-shadow: 0 25px 70px #0006;
-        }
-
-        .eyebrow {
-            font-size: 12px;
-            letter-spacing: 4px;
-            color: #7dd3fc;
-            font-weight: bold;
-        }
-
-        h1 {
-            font-size: clamp(40px, 8vw, 64px);
-            letter-spacing: -2px;
-            margin: 22px 0 8px;
-        }
-
-        .subtitle {
-            color: #94a3b8;
-            font-size: 17px;
-            letter-spacing: 2px;
-        }
-
-        hr {
-            border: none;
-            border-top: 1px solid #334155;
-            margin: 32px 0;
-        }
-
-        .description {
-            color: #cbd5e1;
-            line-height: 1.8;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin: 30px 0;
-        }
-
-        .stat {
-            background: #19263a;
-            border: 1px solid #334155;
-            padding: 20px 8px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .number {
-            font-size: 30px;
-            font-weight: bold;
-        }
-
-        .label {
-            font-size: 11px;
-            margin-top: 8px;
-            color: #94a3b8;
-            letter-spacing: 1px;
-        }
-
-        .status {
-            padding: 16px;
-            background: #102d28;
-            border: 1px solid #166534;
-            border-radius: 8px;
-            color: #86efac;
-            font-size: 14px;
-        }
-
-        footer {
-            margin-top: 30px;
-            color: #64748b;
-            font-size: 12px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172f40">
+<title>AI Tycoon | Executive Business Simulation</title>
+<style>
+:root{--navy:#172f40;--navy2:#25495b;--ink:#22333e;--muted:#63717a;--paper:#f5f3ee;--white:#fffefa;--line:#dedfd9;--gold:#a28b60;--green:#25614f;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--sans)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b99c5d;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.6}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400;line-height:1.13}a{color:inherit}button{border:1px solid var(--navy);border-radius:3px;padding:11px 18px;background:var(--navy);color:white;font-weight:600}button:hover:not(:disabled){background:var(--navy2)}button.secondary{background:transparent;color:var(--navy);border-color:#aeb9bf}button.secondary:hover:not(:disabled){background:#e8eeed}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.muted{color:var(--muted)}.small{font-size:12px}.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:23px;letter-spacing:.8px;color:var(--navy);white-space:nowrap}.mark{width:35px;height:35px;flex-shrink:0}.masthead{height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,24px);border-bottom:1px solid var(--line);background:var(--white)}.mast-note{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}.landing{max-width:1440px;margin:auto;padding:40px 5vw 0}.hero{display:grid;grid-template-columns:1.45fr 1fr;min-height:560px;background:var(--white);border:1px solid var(--line)}.hero-main{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:54px 52px 35px;background:var(--navy);color:#fff;isolation:isolate}.hero-main .eyebrow{color:#d4bc8d}.hero-main h1{font-size:clamp(42px,5.2vw,76px);letter-spacing:-2.5px;max-width:650px;margin:26px 0 20px}.hero-main p{font-size:16px;color:#c9d6d9;max-width:430px}.architecture{width:100%;height:190px;display:block;max-width:680px;margin:15px 0 0;opacity:.8}.hero-foot{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid #ffffff30;padding-top:17px;color:#c9d6d9;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.login{padding:54px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}.login h2{font-size:38px;color:var(--navy)}.login p{color:var(--muted)}label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}input,select{width:100%;border:1px solid #b8c2c5;border-radius:3px;padding:12px;background:white;color:var(--ink)}input:disabled{background:#f3f4f1}.login button{width:100%;padding:14px}.notice{padding:12px 14px;background:#f5f0e5;border-left:3px solid var(--gold);color:#65583f;font-size:12px}.featureline{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin:0 0 25px}.feature{padding:27px 24px;border-right:1px solid var(--line)}.feature:last-child{border:none}.feature h3{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--navy);margin:5px 0}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 28px;color:var(--muted);font-size:11px}.hidden,[hidden]{display:none!important}
+/* Corporate workspace */
+.workspace{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--navy);color:#dce6e7;padding:26px 17px;display:flex;flex-direction:column;gap:24px}.sidebar .brand{color:#fff;font-size:20px}.sidebar .eyebrow{color:#c7b48f;font-size:9px}.side-caption{padding:0 10px}.nav{display:grid;gap:4px}.nav button{width:100%;text-align:left;border:0;padding:11px 12px;background:transparent;color:#dce6e7;font-weight:400;display:flex;align-items:center;gap:9px}.nav button:hover,.nav button[aria-current="page"]{background:#ffffff14;color:white}.nav button[aria-current="page"]{box-shadow:inset 3px 0 #d2b881}.nav svg{width:17px;height:17px;flex:none}.sidebar .exit{margin-top:auto;color:white;border:1px solid #ffffff55;background:transparent}.main{min-width:0}.topbar{padding:17px 30px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.topbar .status{display:flex;gap:8px;align-items:center;color:var(--green);font-size:12px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block}.role-select{display:flex;align-items:center;gap:10px}.role-select label{margin:0;white-space:nowrap}.role-select select{width:auto;padding:8px 24px 8px 8px;font-size:12px}.body{padding:30px;max-width:1440px;margin:auto}.page-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}.page-heading h1{font-size:40px;color:var(--navy);margin:7px 0}.period{text-align:right;color:var(--muted);font-size:12px}.period strong{display:block;font-size:18px;color:var(--navy)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.panel,.kpi{border:1px solid var(--line);background:var(--white);padding:20px}.kpi .label{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}.kpi .value{font-family:var(--serif);font-size:30px;color:var(--navy);margin:7px 0;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi .sub{font-size:11px;color:var(--green)}.columns{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:18px}.panel h2{font-size:24px;color:var(--navy);margin:5px 0 12px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.chart{width:100%;height:auto;display:block;margin-top:12px}.legend{display:flex;gap:18px;font-size:11px;color:var(--muted)}.legend span:before{content:'';display:inline-block;width:12px;height:3px;background:var(--navy2);vertical-align:middle;margin-right:6px}.legend span+span:before{background:#a28b60}.msg{border-top:1px solid var(--line);padding:15px 0;display:block}.msg:last-child{padding-bottom:0}.msg h3{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--navy);margin:4px 0}.tag{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#8b744b;font-weight:700}.news{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}.news h2{font-size:30px}.news article{padding:0 0 20px;border-bottom:1px solid var(--line)}.news article+article{padding-top:20px}.report-table{width:100%;border-collapse:collapse;font-size:13px}.report-table th,.report-table td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}.report-table th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}.report-table td.num,.report-table th.num{text-align:right;font-variant-numeric:tabular-nums}.tablewrap{overflow:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.service-grid .panel{display:grid;gap:8px}.service-price{font-family:var(--serif);font-size:30px;color:var(--navy)}.empty{padding:20px;background:#f2f4f1;border:1px solid var(--line);color:var(--muted)}.market-top{border-top:4px solid var(--navy);padding-top:16px}.market-name{font-family:var(--serif);font-size:40px;line-height:1.15;color:var(--navy);margin:5px 0 12px}.proposal-note{margin:14px 0}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.admin-grid .panel h3{font-family:var(--serif);font-size:22px;font-weight:400;margin:7px 0}.mobile-caption{display:none}
+@media(max-width:1050px){.hero-main{padding:42px 30px 28px}.login{padding:38px 30px}.workspace{grid-template-columns:192px minmax(0,1fr)}.body{padding:24px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr 1fr}}@media(max-width:720px){.masthead{height:68px;padding:0 18px}.mast-note{display:none}.landing{padding:20px 15px 0}.hero{grid-template-columns:1fr}.hero-main{padding:32px 25px 22px}.hero-main h1{font-size:45px;letter-spacing:-1.5px;margin:20px 0 15px}.hero-main p{font-size:14px}.architecture{height:125px}.hero-foot{font-size:9px}.login{padding:30px 25px;gap:14px}.login h2{font-size:32px}.featureline{grid-template-columns:1fr}.feature{padding:18px 8px;border-right:none;border-bottom:1px solid var(--line)}.workspace{display:block}.sidebar{gap:13px;padding:16px}.sidebar .brand{font-size:19px}.sidebar .side-caption{display:none}.nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:5px}.nav button{width:auto;white-space:nowrap;padding:9px;font-size:12px}.sidebar .exit{align-self:start;padding:7px 12px;font-size:12px}.topbar{padding:12px 16px}.body{padding:20px 15px}.page-heading{align-items:start;gap:8px}.page-heading h1{font-size:30px}.period strong{font-size:15px}.panel,.kpi{padding:15px}.kpi .value{font-size:25px}.kpis{gap:8px}.kpi .label{font-size:9px}.formgrid,.news,.service-grid,.admin-grid{grid-template-columns:1fr}.market-name{font-size:32px}.role-select select{max-width:190px}.mobile-caption{display:block}}
+</style>
 </head>
-
 <body>
-
-    <main class="container">
-
-        <div class="eyebrow">
-            BASM · WEEK 14
-        </div>
-
-        <h1>AI TYCOON</h1>
-
-        <div class="subtitle">
-            THE EXECUTIVE CHALLENGE
-        </div>
-
-        <hr>
-
-        <p class="description">
-            Lead your company. Evaluate uncertainty.
-            Make strategic decisions. Compete for
-            business opportunities and maximize
-            corporate profitability.
-        </p>
-
-        <div class="stats">
-
-            <div class="stat">
-                <div class="number">06</div>
-                <div class="label">COMPANIES</div>
-            </div>
-
-            <div class="stat">
-                <div class="number">28</div>
-                <div class="label">EXECUTIVES</div>
-            </div>
-
-            <div class="stat">
-                <div class="number">01</div>
-                <div class="label">CHAMPION</div>
-            </div>
-
-        </div>
-
-        <div class="status">
-            ● Website connection successful
-        </div>
-
-        <footer>
-            BUSINESS ANALYTICS AND SIMULATION MODELING
-            <br><br>
-            Platform initialization · Version 0.1
-        </footer>
-
-    </main>
-
+<div id="landing">
+<header class="masthead"><div class="brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="2" fill="#172f40"/><path d="M9 30 20 9 31 30M13 23H27M20 9v21" fill="none" stroke="#d3bb89" stroke-width="1.5"/></svg>AI TYCOON</div><div class="mast-note">Executive business simulation</div><button class="secondary" id="headerPreview">Explore workspace</button></header>
+<main class="landing">
+<section class="hero"><div class="hero-main"><div><div class="eyebrow">The Executive Experience</div><h1>Every decision shapes your enterprise.</h1><p>Navigate uncertainty. Allocate resources. Seize opportunity. Lead a business where strategy and execution define the outcome.</p></div>
+<svg class="architecture" viewBox="0 0 650 190" fill="none" aria-hidden="true"><defs><linearGradient id="building" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#779ca6" stop-opacity=".24"/><stop offset="1" stop-color="#d3bb89" stop-opacity=".06"/></linearGradient><pattern id="windows" width="20" height="18" patternUnits="userSpaceOnUse"><path d="M3 2H16V13H3Z" stroke="#9fbdc2" stroke-opacity=".42" stroke-width=".6"/></pattern></defs><path d="M0 179H650M0 170H650" stroke="#d3bb89" stroke-opacity=".4"/><g stroke="#a6bcc1" stroke-width=".8"><path d="M25 170V102H100V170M112 170V76H182V170M192 170V108H247V170M258 170V34L322 10 383 34V170M394 170V89H460V170M470 170V61H544V170M555 170V113H624V170" fill="url(#building)"/><path d="M30 109H95V170H30ZM117 83H177V170H117ZM197 115H242V170H197ZM263 40H378V170H263ZM399 96H455V170H399ZM475 68H539V170H475ZM560 120H619V170H560Z" fill="url(#windows)" stroke="none"/><path d="M322 10V170M258 34H383M322 0V10M112 76l35-12 35 12M470 61l37-13 37 13M25 102l37-11 38 11" stroke="#d3bb89" stroke-opacity=".7"/><path d="M0 186 650 186M15 179 2 190M95 179 85 190M175 179 169 190M255 179 252 190M335 179 338 190M415 179 422 190M495 179 506 190M575 179 590 190" stroke-opacity=".3"/></g></svg>
+<div class="hero-foot"><span>Strategy · Operations · Intelligence</span><span>Executive Edition</span></div></div>
+<div class="login"><div class="eyebrow">Corporate headquarters</div><h2>Executive sign in</h2><p>Access your enterprise, review market intelligence and make your next strategic decision.</p><div><label for="code">Executive access code</label><input id="code" placeholder="Access codes not yet activated" disabled autocomplete="off"></div><button disabled>Enter headquarters</button><div class="notice">Interface preview. Secure access codes will be activated when authentication is configured.</div><button class="secondary" id="preview">Explore the executive workspace</button><p class="small">Explore sample data without an account. Preview actions are local and do not affect a live enterprise.</p></div></section>
+<section class="featureline"><div class="feature"><div class="eyebrow">01 / Strategy</div><h3>Lead the enterprise</h3><p class="muted small">Align departmental decisions with corporate performance.</p></div><div class="feature"><div class="eyebrow">02 / Operations</div><h3>Manage uncertainty</h3><p class="muted small">Balance demand, supplier commitments and production capacity.</p></div><div class="feature"><div class="eyebrow">03 / Intelligence</div><h3>Make informed decisions</h3><p class="muted small">Evaluate market information, simulation and executive advisory services.</p></div></section>
+<footer class="footer"><span>AI TYCOON · Executive Business Simulation</span><span>Interface preview</span></footer>
+</main></div>
+<div id="workspace" class="workspace hidden">
+<aside class="sidebar"><div class="brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="2" fill="#28495a"/><path d="M9 30 20 9 31 30M13 23H27M20 9v21" fill="none" stroke="#d3bb89" stroke-width="1.5"/></svg>AI TYCOON</div><div class="side-caption eyebrow">Executive workspace</div><nav class="nav" id="nav" aria-label="Workspace navigation"></nav><button class="exit" id="exit">Return to sign in</button></aside>
+<main class="main"><header class="topbar"><div class="status"><span class="dot"></span> Demonstration workspace</div><div class="role-select"><label for="role">Preview role</label><select id="role"><option value="ceo">Chief Executive Officer</option><option value="marketing">Marketing Manager</option><option value="sales">Sales Manager</option><option value="procurement">Procurement Manager</option><option value="operations">Operations Manager</option><option value="admin">Game Master</option></select></div></header><div class="body" id="content"></div></main>
+</div>
+<script>
+'use strict';
+// This is a UI-only prototype. No credentials, private content or real game state are stored here.
+const $=id=>document.getElementById(id);
+const icons={overview:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',inbox:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/>',news:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 7h10M7 11h10M7 15h10M7 18h7"/>',decisions:'<rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/>',analytics:'<path d="M4 3v17h17M8 16v-5M13 16V7M18 16V4"/>',advisory:'<path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/>',market:'<path d="M3 19h18M5 15l5-5 4 3 6-8M15 5h5v5"/>',control:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#172f40"/><circle cx="15" cy="17" r="2" fill="#172f40"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
+const pages=[['overview','Overview'],['inbox','Department inbox'],['news','Market news'],['decisions','Decision center'],['analytics','Business analytics'],['advisory','Executive advisory'],['market','Market rankings']];
+const roles={ceo:{name:'Chief Executive Officer',title:'Executive overview',mission:'Balance corporate growth, operational commitments and profitability.',metrics:[['Cumulative revenue','NT$2.10M','Sales to date'],['Operating profit','NT$386K','Before final settlement'],['Market position','#2','Current standings'],['Fulfillment','92%','Regular demand served']],messages:[['Board of Directors','Executive priorities','Review spending commitments against expected contribution and supply constraints.'],['Finance Office','Operating statement available','Review revenue, product costs and operating expenses before approving new purchases.']]},marketing:{name:'Marketing Manager',title:'Marketing performance',mission:'Generate profitable demand through effective allocation of the marketing budget.',metrics:[['Campaign spend','NT$30K','Current period'],['Additional demand','8 units','Sample campaign response'],['Active campaign','Balanced','Current policy'],['Regular demand','26 units','Last period']],messages:[['Advertising Agency','Campaign response report','Search advertising has generated a steady response in the illustrative market. Compare demand potential with product availability.'],['Market Research','Customer sentiment','Monitor interest in AI-enabled laptops and communicate changes to Sales and Operations.']]},sales:{name:'Sales Manager',title:'Sales performance',mission:'Translate customer demand into revenue while protecting delivery commitments.',metrics:[['Weekly revenue','NT$840K','Regular sales'],['Customer demand','26 units','Last period'],['Units sold','24 units','Last period'],['Unfilled demand','2 units','Last period']],messages:[['Customer Relations','Weekly customer summary','Two regular customer requests could not be fulfilled. Review the supply outlook with Operations.'],['Business Development','Opportunity review','Assess available capacity before making any additional customer commitments.']]},procurement:{name:'Procurement Manager',title:'Procurement outlook',mission:'Secure components at the appropriate cost, delivery time and reliability.',metrics:[['Components','32 kits','Available now'],['Outstanding orders','40 kits','Across suppliers'],['Next arrival','20 kits','Next period'],['Avg. unit cost','NT$21K','Sample acquisition cost']],messages:[['Supplier Account Manager','Shipment schedule','Twenty component kits are expected next period. The remainder is scheduled one period later.'],['Purchasing Office','Sourcing review','Balance component costs against delivery times and inventory already in the pipeline.']]},operations:{name:'Operations Manager',title:'Production and inventory',mission:'Balance product availability, production capacity and inventory costs.',metrics:[['Finished stock','18 units','Available for sale'],['Components','32 kits','Available now'],['Work in process','20 units','Scheduled completion'],['Production capacity','40 units','Per period']],messages:[['Factory Supervisor','Production status','Twenty laptops are in process. Review component availability before proposing new starts.'],['Warehouse Office','Inventory balance','Coordinate the next production plan with the Sales forecast and outstanding material orders.']]},admin:{name:'Game Master',title:'Game control center',mission:'Manage operating periods, information releases and executive submissions.',metrics:[['Game status','Preview','No live session'],['Operating period','03','Illustrative'],['Submissions','Draft','Not connected'],['Database','Not linked','UI-only preview']],messages:[['System','Interface review','This demonstration has no live accounts or game state.'],['System','Backend configuration','Authentication and secure data operations will be implemented separately.']]}};
+let page='overview',role='ceo';const drafts={};
+const heading=(title,description='')=>`<div class="page-heading"><div><div class="eyebrow">${role==='admin'?'Administration':'Nexus Technologies · '+roles[role].name}</div><h1>${title}</h1><p class="muted">${description}</p></div><div class="period">Operating period<strong>03</strong><span>Sample session</span></div></div>`;
+const kpis=()=>`<div class="kpis">${roles[role].metrics.map(m=>`<div class="kpi"><div class="label">${m[0]}</div><div class="value">${m[1]}</div><div class="sub">${m[2]}</div></div>`).join('')}</div>`;
+const messages=()=>roles[role].messages.map((m,i)=>`<article class="msg"><div class="tag">${i===0?'New · ':''}${m[0]}</div><h3>${m[1]}</h3><p class="muted small">${m[2]}</p></article>`).join('');
+const chart=()=>`<svg class="chart" viewBox="0 0 500 205" role="img" aria-label="Illustrative cumulative revenue and operating profit chart"><g stroke="#dedfd9" stroke-width="1"><path d="M60 25H480M60 65H480M60 105H480M60 145H480M60 185H480"/></g><g fill="#63717a" font-size="10" font-family="Arial"><text x="7" y="29">2,400</text><text x="7" y="69">1,800</text><text x="7" y="109">1,200</text><text x="12" y="149">600</text><text x="27" y="189">0</text><text x="75" y="201">P1</text><text x="257" y="201">P2</text><text x="454" y="201">P3</text></g><path d="M82 139 270 96 466 45" stroke="#25495b" stroke-width="3" fill="none"/><path d="M82 175 270 167 466 159" stroke="#a28b60" stroke-width="3" fill="none"/><g fill="#25495b"><circle cx="82" cy="139" r="4"/><circle cx="270" cy="96" r="4"/><circle cx="466" cy="45" r="4"/></g><g fill="#a28b60"><circle cx="82" cy="175" r="4"/><circle cx="270" cy="167" r="4"/><circle cx="466" cy="159" r="4"/></g></svg>`;
+function renderNav(){ $('nav').innerHTML=[...pages,...(role==='admin'?[['control','Game control']]:[])].map(p=>`<button data-page="${p[0]}" ${page===p[0]?'aria-current="page"':''}>${icon(p[0])}${p[1]}</button>`).join('');}
+function render(){renderNav();let html='';if(page==='overview'){html=heading(roles[role].title,roles[role].mission)+kpis()+`<div class="columns"><section class="panel"><div class="eyebrow">Financial statement</div><h2>Corporate performance</h2><div class="muted small">Cumulative · NT$ thousands · Sample data</div>${chart()}<div class="legend"><span>Revenue</span><span>Operating profit</span></div></section><section class="panel"><div class="panel-title"><div><div class="eyebrow">Private communications</div><h2>Department inbox</h2></div><button class="secondary" data-page="inbox">View all</button></div>${messages()}</section></div><section class="panel market-top"><div class="eyebrow">Market desk</div><h2>AI computing: growth with discipline</h2><p class="muted">Review customer response and supply conditions together before adjusting your next operating plan.</p><button class="secondary" data-page="news" style="margin-top:14px">Read market briefing</button></section>`;}else if(page==='inbox'){html=heading('Department inbox','Internal communications for your assigned role.')+`<section class="panel"><div class="eyebrow">${roles[role].name} · Illustrative messages</div>${messages()}</section>`;}else if(page==='news'){html=heading('Market news','Business intelligence and industry developments.')+`<section class="panel market-top"><div class="eyebrow">Industry & markets / Sample edition</div><div class="market-name">The Technology Times</div><div class="news"><article><div class="tag">Market outlook</div><h2>AI computing demand puts supply planning in focus</h2><p>Technology companies are weighing consumer interest against material availability and production capacity. Analysts emphasize the importance of coordinating procurement and marketing decisions.</p></article><div><article><div class="tag">Supply chains</div><h2>Cost versus delivery</h2><p class="muted">Supplier lead times remain a key consideration for inventory planning.</p></article><article><div class="tag">Management</div><h2>Evidence and judgment</h2><p class="muted">Decision-support services can improve analysis, but management remains responsible for the final decision.</p></article></div></div></section>`;}else if(page==='decisions'){html=heading('Executive decision center','Review proposals and align operating decisions.')+decisionForm();}else if(page==='analytics'){html=heading('Business analytics','Compare alternative operating strategies before committing resources.')+`<section class="panel"><div class="eyebrow">SIMULAB / Sample research report</div><h2>Marketing allocation under uncertainty</h2><p class="muted small">Illustrative model: weak, normal and strong response probabilities of 25%, 50% and 25%.</p><div class="tablewrap"><table class="report-table"><thead><tr><th>Campaign</th><th class="num">Weak</th><th class="num">Normal</th><th class="num">Strong</th><th class="num">Mean extra demand</th></tr></thead><tbody><tr><td>Social media</td><td class="num">0</td><td class="num">6</td><td class="num">14</td><td class="num">6.5</td></tr><tr><td>Search</td><td class="num">3</td><td class="num">5</td><td class="num">7</td><td class="num">5.0</td></tr><tr><td>Balanced</td><td class="num">2</td><td class="num">6</td><td class="num">10</td><td class="num">6.0</td></tr></tbody></table></div><p class="notice" style="margin-top:18px">Sample report only. Actual report access and prices will depend on the game configuration.</p></section>`;}else if(page==='advisory'){html=heading('Executive advisory','An enterprise decision-support service.')+`<div class="service-grid"><section class="panel"><div class="eyebrow">ORACLE / Advisory service</div><h2>Strategic consultation</h2><p>Review prepared advisory responses on sourcing, marketing and operational decisions.</p><button class="secondary" id="sampleAdvice">View sample consultation</button><div id="adviceResult" hidden class="notice">Consider available inventory, incoming shipments and production lead time before increasing purchases. Evaluate whether avoided shortage costs justify any additional supplier premium.</div><p class="muted small">Prepared response, not live AI. No fees are charged in the preview.</p></section><section class="panel"><div class="eyebrow">Research desk</div><h2>Market intelligence</h2><p>Confidential market briefings and emerging business opportunities.</p><div class="empty">Subscription and eligibility rules are not connected in this preview.</div></section></div>`;}else if(page==='market'){html=heading('Market rankings','Compare enterprise financial performance.')+`<section class="panel"><div class="eyebrow">Market performance / Sample data</div><h2>Corporate standings</h2><div class="tablewrap"><table class="report-table"><thead><tr><th>Rank</th><th>Company</th><th class="num">Revenue</th><th class="num">Operating profit</th></tr></thead><tbody><tr><td>01</td><td>Titan Technologies</td><td class="num">NT$2.24M</td><td class="num">NT$420K</td></tr><tr><td>02</td><td>Nexus Technologies</td><td class="num">NT$2.10M</td><td class="num">NT$386K</td></tr><tr><td>03</td><td>Vertex Computing</td><td class="num">NT$2.17M</td><td class="num">NT$340K</td></tr></tbody></table></div></section>`;}else if(page==='control'&&role==='admin'){html=heading('Game control','Instructor-only controls will be enforced by the backend.')+`<div class="admin-grid">${[['Session','Initialize or resume a game'],['Information','Release public and private messages'],['Executive meetings','Open strategic decision windows'],['Submissions','Review and lock company decisions'],['Resolve period','Process all companies together'],['Records','Export decisions and financial results']].map(x=>`<section class="panel"><h3>${x[0]}</h3><p class="muted small">${x[1]}</p><button disabled style="margin-top:12px">Not connected</button></section>`).join('')}</div>`;}$('content').innerHTML=html;}
+const fields={ceo:[['marketing','Marketing strategy','select',['Balanced','Social media','Search advertising','No campaign']],['forecast','Expected regular demand (units)','number',26],['economy','Economy orders (kits)','number',0],['standard','Standard orders (kits)','number',20],['express','Express orders (kits)','number',0],['production','New production starts','number',25]],marketing:[['marketing','Marketing strategy','select',['Balanced','Social media','Search advertising','No campaign']]],sales:[['forecast','Expected regular demand (units)','number',26]],procurement:[['economy','Economy orders (kits)','number',0],['standard','Standard orders (kits)','number',20],['express','Express orders (kits)','number',0]],operations:[['production','New production starts','number',25]],admin:[]};
+function decisionForm(){if(role==='admin')return '<section class="panel"><p>Use Game control to manage submissions in the future connected application.</p></section>';return `<section class="panel"><div class="eyebrow">Operating plan · Preview only</div><h2>${role==='ceo'?'Company decision package':'Departmental proposal'}</h2><p class="muted small">${role==='ceo'?'Review the final operating plan.':'Prepare a recommendation for executive review.'} Inputs are not transmitted to a server.</p><form id="decisionForm"><div class="formgrid">${fields[role].map(f=>`<div><label for="field-${f[0]}">${f[1]}</label>${f[2]==='select'?`<select id="field-${f[0]}" name="${f[0]}">${f[3].map(o=>`<option ${o===(drafts[role]?.[f[0]]||f[3][0])?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="field-${f[0]}" name="${f[0]}" type="number" min="0" max="${f[0]==='production'?40:100}" step="1" required value="${Number(drafts[role]?.[f[0]]??f[3])}">`}</div>`).join('')}</div><div class="actions"><button type="submit">Save preview draft</button><button type="button" class="secondary" id="resetDraft">Reset draft</button></div><p class="muted small proposal-note" id="draftStatus" role="status">${drafts[role]?'Preview draft exists in this session.':'No preview draft saved.'}</p></form></section>`;}
+function openPreview(){ $('landing').classList.add('hidden');$('workspace').classList.remove('hidden');role='ceo';page='overview';$('role').value=role;render();window.scrollTo(0,0);}
+$('preview').addEventListener('click',openPreview);$('headerPreview').addEventListener('click',openPreview);$('exit').addEventListener('click',()=>{$('workspace').classList.add('hidden');$('landing').classList.remove('hidden');window.scrollTo(0,0);});$('role').addEventListener('change',e=>{role=e.target.value;page=role==='admin'?'control':'overview';render();});$('workspace').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b){page=b.dataset.page;render();window.scrollTo(0,0);}if(e.target.id==='sampleAdvice'){$('adviceResult').hidden=false;}if(e.target.id==='resetDraft'){delete drafts[role];render();}});$('workspace').addEventListener('submit',e=>{if(e.target.id!=='decisionForm')return;e.preventDefault();const values=Object.fromEntries(new FormData(e.target));if(['ceo','procurement'].includes(role)&&['economy','standard','express'].reduce((s,k)=>s+Number(values[k]||0),0)>100){$('draftStatus').textContent='Total component orders must not exceed 100 kits in this example.';return;}drafts[role]=values;$('draftStatus').textContent='Preview draft saved in memory. No live decision was submitted.';});
+</script>
 </body>
 </html>
